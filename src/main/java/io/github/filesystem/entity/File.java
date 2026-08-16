@@ -31,4 +31,9 @@ public class File extends Node {
         return NodeType.FILE;
     }
 
+    @Override
+    public long getSize(){
+        return null != content ? content.length() : 0;
+    }
+
 }

@@ -96,6 +96,29 @@ public class FileSystemTest {
         fileSystem.writeToFile("C\\Folder1\\Folder2\\InvalidFile", "New Content");
 
         //Update the Content of a File
+        fileSystem.writeToFile("C\\Folder1\\Folder2\\Zip1\\TestFile1", "Unit Testing Content");
+
+        fileSystem.displayFileContent("C\\Folder1\\Folder2\\Zip1\\TestFile1");
+
+        Container container = FileSystemHelper.getLastContainerByPath(fileSystem, "C\\Folder1\\Folder2\\Zip1");
+        File file = (File) container.getFile("TestFile1");
+        assertNotNull(file);
+        assertEquals("Unit Testing Content", file.getContent());
+
+
+        assertEquals(20, file.getSize());
+
+
+        container = FileSystemHelper.getLastContainerByPath(fileSystem, "C\\Folder1\\Folder2\\Zip1");
+        assertEquals(10, container.getSize());
+    }
+
+    @Test
+    public void compress(){
+
+        String path = "C\\Folder1\\Folder2\\File1";
+
+        //Update the Content of a File
         fileSystem.writeToFile("C\\Folder1\\Folder2\\File1", "Unit Testing Content");
 
         fileSystem.displayFileContent("C\\Folder1\\Folder2\\File1");
@@ -104,6 +127,50 @@ public class FileSystemTest {
         File file = (File) container.getFile("File1");
         assertNotNull(file);
         assertEquals("Unit Testing Content", file.getContent());
+
+
+        assertEquals(20, file.getSize());
+
+
+        container = FileSystemHelper.getLastContainerByPath(fileSystem, "C\\Folder1\\Folder2");
+        assertEquals(20, container.getSize());
+
+
+        Container zip = fileSystem.compress(path);
+        assertEquals(10, zip.getSize());
+
+
+    }
+
+    @Test
+    public void compress01(){
+
+        String path = "C\\Folder1\\Folder2";
+
+        //Update the Content of a File
+        fileSystem.writeToFile("C\\Folder1\\Folder2\\File1", "Unit Testing Content");
+
+        fileSystem.writeToFile("C\\Folder1\\Folder2\\NewFile10", "Unit Testing Content 100");
+
+        fileSystem.displayFileContent("C\\Folder1\\Folder2\\File1");
+
+        Container container = FileSystemHelper.getLastContainerByPath(fileSystem, "C\\Folder1\\Folder2");
+        File file = (File) container.getFile("File1");
+        assertNotNull(file);
+        assertEquals("Unit Testing Content", file.getContent());
+
+
+        assertEquals(20, file.getSize());
+
+
+        container = FileSystemHelper.getLastContainerByPath(fileSystem, "C\\Folder1\\Folder2");
+        assertEquals(44, container.getSize());
+
+
+        Container zip = fileSystem.compress(path);
+        assertEquals(22, zip.getSize());
+
+
     }
 
 }

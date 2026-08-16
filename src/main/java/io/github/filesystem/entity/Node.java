@@ -30,6 +30,10 @@ public abstract class Node {
         setParent(aParent);
     }
 
+    public long getSize(){
+        return 0;
+    }
+
     /**
      * Return full absolute path of the node.
      * @return String

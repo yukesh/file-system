@@ -1,5 +1,7 @@
 package io.github.filesystem.core;
 
+import io.github.filesystem.entity.Container;
+import io.github.filesystem.entity.Node;
 import io.github.filesystem.enums.NodeType;
 
 public interface Operation {
@@ -43,4 +45,11 @@ public interface Operation {
      * @param aPath String
      */
     public void displayFileContent(String aPath);
+
+    /**
+     *
+     * @param aPath
+     * @return
+     */
+    public Container compress(String aPath);
 }

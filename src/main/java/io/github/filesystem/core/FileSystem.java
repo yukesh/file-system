@@ -1,9 +1,6 @@
 package io.github.filesystem.core;
 
-import io.github.filesystem.entity.Container;
-import io.github.filesystem.entity.Drive;
-import io.github.filesystem.entity.File;
-import io.github.filesystem.entity.Node;
+import io.github.filesystem.entity.*;
 import io.github.filesystem.enums.NodeType;
 import io.github.filesystem.exception.FileSystemException;
 import io.github.filesystem.helper.FileSystemHelper;
@@ -158,6 +155,31 @@ public class FileSystem implements Operation {
             log.error("Error during writing to file ", fileSystemException);
         }
 
+    }
+
+    @Override
+    public Container compress(String aPath){
+
+        Zip zip = null;
+        try {
+
+            String normalizedPath = FileSystemHelper.normalizeSeparator(aPath);
+
+            FileSystemValidationImpl.getInstance().validatePath(this, normalizedPath);
+
+            List<String> sourceNodeList = FileSystemHelper.getPathNodeList(normalizedPath);
+            Container container = FileSystemHelper.getContainerFromNodeListAtIndex(this, sourceNodeList, sourceNodeList.size() - 1);
+            String fileName = sourceNodeList.getLast();
+
+            zip = new Zip(fileName + "Zip", container);
+            zip.addChild(container.getChildNode(fileName));
+
+
+        } catch (FileSystemException fileSystemException){
+            log.error("Error during compressing ", fileSystemException);
+        }
+
+        return zip;
     }
 
     /**

@@ -24,4 +24,16 @@ public class Zip extends Container {
         return NodeType.ZIP;
     }
 
+    @Override
+    public long getSize(){
+
+        long size = 0;
+
+        for(Node node : getAllNodes()){
+            size += node.getSize();
+        }
+
+        return size / 2;
+    }
+
 }

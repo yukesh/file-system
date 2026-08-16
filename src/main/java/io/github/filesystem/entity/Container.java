@@ -76,6 +76,26 @@ public abstract class Container extends Node {
         return childFiles.remove(aName);
     }
 
+    @Override
+    public long getSize(){
+
+        long size = 0;
+
+        for(Node node : getAllNodes()){
+            size += node.getSize();
+        }
+
+        return size;
+    }
+
+    public Node getChildNode(String aName){
+        Node childNode = childContainers.get(aName);
+        if(null == childNode){
+            childNode = childFiles.get(aName);
+        }
+        return childNode;
+    }
+
     /**
      * Set to return all the child node names
      * @return Set

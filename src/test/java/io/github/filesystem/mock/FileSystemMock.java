@@ -32,6 +32,8 @@ public class FileSystemMock {
 
         path = "C\\Folder1";
         add(aFileSystem, NodeType.ZIP, path, "FZip1");
+
+        add(aFileSystem, NodeType.FILE, "C\\Folder1\\Folder2\\Zip1", "TestFile1");
     }
 
     public static void add(FileSystem aFileSystem, NodeType aType, String aPath, String aName){
